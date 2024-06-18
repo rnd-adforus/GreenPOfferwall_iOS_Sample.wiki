@@ -1,4 +1,5 @@
-> Flutter GreenpOfferwall SDK for iOS 지원 가이드는 Native로 개발되어 있는 GreenpOfferwall forExtends SDK를 Flutter에 연동하는 개발 코드 작성 가이드 입니다. 
+> Flutter GreenpOfferwall SDK for iOS 지원 가이드는 Native로 개발되어 있는 GreenpOfferwall forExtends SDK를 Flutter에 연동하는 <b>개발 코드 작성 가이드<b> 입니다. <b>Plugin 형태로 지원되지 않으니 유의하시기 바랍니다.<b>
+> 다음의 가이드를 준수한 샘플 프로젝트를 경로를 참고 하시여 개발에 적용하시길 바랍니다. [[Sample Guide]](https://drive.google.com/file/d/1XzbHtF8Ojz_Twe25M2PpAR8eEaG6PuOJ/view?usp=sharing)
 
 ##  바로가기
 1. [Installation 설정](#chapter-1)
