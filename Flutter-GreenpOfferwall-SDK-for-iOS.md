@@ -10,6 +10,28 @@
 
 ## 1. Installation 설정 <a id="chapter-1"></a>
 flutter 프로젝트 파일의 iOS 모듈 > Runner  > Runner.xcodeproj를 Xcode로 열고  File > Add Packages에서 SDK 를 연동합니다.
+- GreepPOfferwall SDK의 최소 iOS 지원 버전은 14.0 입니다. 
+- Podfile을 열고, 타겟모듈에 use_framework! 선언과 함께  GreenpOfferwall SDK pod 의존성을 작성 합니다.
+- 라이브러리의 표준화된 호환성 보장을 위해  post_install 내에 BUILD_LIBRARY_FOR_DISTRIBUTION 설정을 추가합니다.
+```ruby
+platform :ios, '14.0' 
+''' 중략 '''
+target 'YourProject' do
+  
+  use_frameworks!
+  pod 'GreenPOfferWall', '3.1.1'
+  
+  ''' 중략 '''
+post_install do |pi|
+  pi.pods_project.targets.each do |t|
+    t.build_configurations.each do |config|
+      config.build_settings[‘BUILD_LIBRARY_FOR_DISTRIBUTION’] = ‘YES’
+    end
+  end
+end 
+```
+
+수정된 Podfile을 저장하고, ios 경로에서 터미널 명령으로 pod update 와 pod install 명령으로 프로젝트 내에 의존성을 적용합니다.
 
 ## 2. Info.plist 설정 <a id="chapter-2"></a>
 개인 식별과 리워드 적립을 위해 아래의 권한이 필요합니다. 권한 설정이 되지 않는 경우
