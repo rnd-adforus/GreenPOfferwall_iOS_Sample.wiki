@@ -20,7 +20,7 @@ platform :ios, '14.0'
 target 'YourProject' do
   
   use_frameworks!
-  pod 'GreenPOfferWallExs', '3.2.0.0'
+  pod 'GreenPOfferWallExs', '3.2.1.0'
   
   ''' 중략 '''
 post_install do |pi|
