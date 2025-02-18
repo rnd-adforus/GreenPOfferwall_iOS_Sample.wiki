@@ -48,7 +48,7 @@ SDK를 사용할 수 없습니다.
 
 ```swift
 import UIKit
-import GreenpFramework
+import GreenpOfferwall
 import Flutter // binary 형태로 연결되어 있는 import 입니다. import되지 않을 시, build를 실행하여 연결해주세요.
 
 @UIApplicationMain
