@@ -45,6 +45,8 @@ post_install do |pi|
 end
 ```
 
+* 수정된 Podfile을 저장하고, ios 경로에서 터미널 명령으로 pod update 와 pod install 명령으로 프로젝트 내에 의존성을 적용합니다.
+
 ## 2. Info.plist 필수 수정 <a id="chapter-2"></a>
 
 ### 광고 추적 권한
@@ -298,7 +300,7 @@ class _MyHomePageState extends State<MyHomePage> {
 
   Future<void> _initializeSdk() async {
     await _sdkHelper.initGreenpSDK(
-      appCode: "ZBhFaS5kxE",
+      appCode: "B8PcNMrpS7",
       userId: "1234",
       onSuccess: () {},
       onFailed: (error) {
@@ -423,7 +425,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized(); // ✅ Flutter 엔진 초기화 보장
   try {
       await sdkHelper.initGreenpSDK(
-    appCode: "ZBhFaS5kxE",
+    appCode: "B8PcNMrpS7",
     userId: "1234",
     onSuccess: () {},
     onFailed: (error) {},
@@ -489,7 +491,7 @@ void main() async {
   await checkingUserToken()
   try {
       await sdkHelper.initGreenpSDK(
-    appCode: "ZBhFaS5kxE",
+    appCode: "B8PcNMrpS7",
     userId: "1234",
     onSuccess: () {},
     onFailed: (error) {},
@@ -510,7 +512,7 @@ final GreenpSdkManager _sdkHelper = GreenpSdkManager();
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   unawaited(sdkHelper.initGreenpSDK(
-    appCode: "ZBhFaS5kxE",
+    appCode: "B8PcNMrpS7",
     userId: "1234",
     onSuccess: () {},
     onFailed: (error) {},));
