@@ -1,5 +1,5 @@
 > Flutter GreenpOfferwall SDK for iOS 지원 가이드는 Native로 개발되어 있는 GreenpOfferwall SDK를 Flutter에 연동하는 <b>개발 코드 작성 가이드<b> 입니다. <br><b>Plugin 형태로 지원되지 않으니 유의하시기 바랍니다.<b><br>
-> 다음의 가이드를 준수한 샘플 프로젝트를 경로를 참고 하시여 개발에 적용하시길 바랍니다. [[Sample Guide]](https://drive.google.com/file/d/1Q7k6ocFRsMrn7WjMnog6qWzFX8Mp3O5Z/view?usp=drive_link)
+> 다음의 가이드를 준수한 샘플 프로젝트를 경로를 참고 하시여 개발에 적용하시길 바랍니다. [[Sample Guide]](https://drive.google.com/file/d/1VoyZlUqyT0Gu8xk_BuFRrg3gYgFq06RQ/view?usp=sharing)
 
 ##  바로가기
 1. [Installation 설정](#chapter-1)
@@ -10,30 +10,40 @@
 6. [SDK 사용법 (void main 방식)](#chapter-6)
 7. [파라미터 콜백 설정](#chapter-7)
 
-## 1. Installation 설정 <a id="chapter-1"></a>
-flutter 프로젝트 파일의 iOS 모듈 > Runner  > Runner.xcodeproj를 Xcode로 열고  File > Add Packages에서 SDK 를 연동합니다.
-- GreepPOfferwall SDK의 최소 iOS 지원 버전은 14.0 입니다. 
-- Podfile을 열고, 타겟모듈에 use_framework! 선언과 함께  GreenpOfferwall SDK pod 의존성을 작성 합니다.
-- 라이브러리의 표준화된 호환성 보장을 위해  post_install 내에 BUILD_LIBRARY_FOR_DISTRIBUTION 설정을 추가합니다.
+## 1. Podfile 설정 <a id="chapter-1"></a>
+
+Flutter 프로젝트 파일의 iOS 모듈 > Runner  > Runner.xcodeproj를 Xcode로 열고  File > Add Packages에서 SDK 를 연동합니다.
+* GreepPOfferwall SDK의 최소 iOS 지원 버전은 14.0 입니다. 
+* Podfile을 열고, 타겟모듈에 use_framework! 선언과 함께  GreenpOfferwall SDK pod 의존성을 작성 합니다.
+* 라이브러리의 표준화된 호환성 보장을 위해  post_install 내에 BUILD_LIBRARY_FOR_DISTRIBUTION 설정을 추가합니다.
+* 수정된 Podfile을 저장하고, ios 경로에서 터미널 명령으로 pod update 와 pod install 명령으로 프로젝트 내에 의존성을 적용합니다.
+
+### .../ios/Podfile
+
 ```ruby
-platform :ios, '14.0' 
-''' 중략 '''
-target 'YourProject' do
-  
+platform :ios, '14.0'
+source 'https://github.com/CocoaPods/Specs.git'
+
+
+target 'Runner' do
+  # Comment the next line if you don't want to use dynamic frameworks
   use_frameworks!
   pod 'GreenPOfferWall', '3.4.0'
-  
-  ''' 중략 '''
+  # Pods for Runner
+  target 'RunnerTests' do
+    inherit! :search_paths
+    # Pods for testing
+  end
+end
+
 post_install do |pi|
   pi.pods_project.targets.each do |t|
     t.build_configurations.each do |config|
       config.build_settings[‘BUILD_LIBRARY_FOR_DISTRIBUTION’] = ‘YES’
     end
   end
-end 
+end
 ```
-
-수정된 Podfile을 저장하고, ios 경로에서 터미널 명령으로 pod update 와 pod install 명령으로 프로젝트 내에 의존성을 적용합니다.
 
 ## 2. Info.plist 필수 수정 <a id="chapter-2"></a>
 
